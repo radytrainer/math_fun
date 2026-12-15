@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+test-results
+test-results-e2e.log
+
+.vercel

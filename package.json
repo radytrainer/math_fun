@@ -1,0 +1,39 @@
+{
+  "name": "little-math-adventure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Little Math Adventure – playful math learning game for children aged 3–4",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "voice": "python scripts/generate-voice-neural.py",
+    "voice:missing": "python scripts/generate-voice-neural.py --missing",
+    "voice:windows": "node scripts/generate-voice.mjs",
+    "voice:manifest": "node scripts/generate-voice.mjs --manifest",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.1",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.65.2",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

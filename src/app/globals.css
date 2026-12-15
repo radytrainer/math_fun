@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Phones held sideways: very little height, so layouts go compact (one-row headers, smaller art). */
+@custom-variant short (@media (max-height: 520px) and (orientation: landscape));
+/* Any sideways screen that is not very tall (phones, tablets, laptops): the home screen uses two columns. */
+@custom-variant land (@media (max-height: 820px) and (orientation: landscape));
+/* Too little height for a row of buttons: small phones upright, any phone sideways. */
+@custom-variant tight {
+  @media (max-height: 700px) and (orientation: portrait) {
+    @slot;
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
+/* ───────────── Design tokens ───────────── */
+@theme {
+  /* colours */
+  --color-sky: #7cc8ff;
+  --color-sky-soft: #e6f5ff;
+  --color-sun: #ffc93c;
+  --color-sun-soft: #fff6d6;
+  --color-coral: #ff6b6b;
+  --color-coral-soft: #ffe6e6;
+  --color-mint: #4dd0a1;
+  --color-mint-soft: #e3fbf1;
+  --color-grape: #7c6cf2;
+  --color-grape-soft: #efecff;
+  --color-berry: #f0549a;
+  --color-berry-soft: #ffeaf4;
+  --color-orange: #ff9f1c;
+  --color-cream: #fffaf0;
+  --color-ink: #3a2e4f;
+  --color-ink-soft: #6f6487;
+  --color-success: #58b947;
+
+  /* typography */
+  --font-display: var(--font-fredoka), var(--font-khmer), ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-fredoka), var(--font-khmer), ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-khmer: var(--font-noto-khmer), "Noto Sans Khmer", "Khmer OS", sans-serif;
+
+  /* radius */
+  --radius-card: 28px;
+  --radius-bubble: 24px;
+  --radius-pill: 999px;
+
+  /* shadows – chunky "toy" depth */
+  --shadow-pop: 0 6px 0 rgb(0 0 0 / 0.14);
+  --shadow-pop-sm: 0 4px 0 rgb(0 0 0 / 0.14);
+  --shadow-soft: 0 10px 30px rgb(58 46 79 / 0.12);
+  --shadow-glow: 0 0 0 6px rgb(255 201 60 / 0.55);
+
+  /* motion */
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-float: float 3s ease-in-out infinite;
+}
+
+:root {
+  /* touch targets – oversized for small fingers */
+  --touch-min: 64px;
+  --touch-lg: 88px;
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --space-page: clamp(12px, 3vw, 28px);
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+html[lang="km"] body {
+  font-family: var(--font-khmer), var(--font-fredoka), sans-serif;
+  line-height: 1.6;
+}
+/* Khmer script needs extra vertical room for subscripts / vowels */
+html[lang="km"] .font-display { font-family: var(--font-khmer), var(--font-fredoka), sans-serif; }
+
+input, textarea, select { user-select: auto; -webkit-user-select: auto; }
+
+.no-touch-scroll { touch-action: none; }
+.draggable { touch-action: none; cursor: grab; }
+.draggable:active { cursor: grabbing; }
+
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 4px solid var(--color-grape); outline-offset: 3px; border-radius: 16px; }
+
+.parent-area, .parent-area * { user-select: text; -webkit-user-select: text; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Landscape phones: the standard question layout puts its three answers in a column on the right. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage-answers > [role="group"] { flex-direction: column; gap: 10px; }
+  .stage-answers > [role="group"] > button { width: clamp(64px, 22vmin, 92px); border-radius: 24px; }
+}
